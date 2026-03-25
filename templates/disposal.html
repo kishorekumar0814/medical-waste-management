@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="dashboard-header">
+  <div>
+    <h2>Disposal Unit Dashboard</h2>
+    <p class="muted">Confirm received waste and record final treatment.</p>
+  </div>
+</section>
+
+<section class="panel">
+  <h3>Arrivals</h3>
+  <div class="table">
+    <div class="table-row table-head cols-6">
+      <div>ID</div>
+      <div>Hospital</div>
+      <div>Waste</div>
+      <div>Quantity</div>
+      <div>In transit since</div>
+      <div>Action</div>
+    </div>
+    {% for record in records %}
+      <div class="table-row cols-6">
+        <div data-label="ID">#{{ record['id'] }}</div>
+        <div data-label="Hospital">{{ record['hospital_name'] }}</div>
+        <div data-label="Waste">{{ record['waste_type']|capitalize }}</div>
+        <div data-label="Quantity">{{ '%.1f'|format(record['quantity']) }} kg</div>
+        <div data-label="In transit since">{{ record['in_transit_time'][:19].replace('T', ' ') if record['in_transit_time'] else '-' }}</div>
+        <div data-label="Action">
+          <form method="post" action="{{ url_for('disposal_confirm', waste_id=record['id']) }}" class="form-inline">
+            <select name="disposal_method">
+              {% for method in methods %}
+                <option value="{{ method }}">{{ method }}</option>
+              {% endfor %}
+            </select>
+            <button class="btn primary" type="submit">Confirm & Dispose</button>
+          </form>
+        </div>
+      </div>
+    {% else %}
+      <div class="table-row empty cols-6">No waste awaiting disposal.</div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

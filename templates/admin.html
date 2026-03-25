@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="dashboard-header">
+  <div>
+    <h2>Admin Dashboard</h2>
+    <p class="muted">Monitor system-wide compliance, volumes, and disposal outcomes.</p>
+  </div>
+</section>
+
+<section class="kpi-grid">
+  <div class="kpi-card">
+    <p>Total Requests</p>
+    <h3 data-kpi="total_requests">0</h3>
+    <span class="kpi-note">All time</span>
+  </div>
+  <div class="kpi-card">
+    <p>Total Waste (kg)</p>
+    <h3 data-kpi="total_waste">0</h3>
+    <span class="kpi-note">All time volume</span>
+  </div>
+  <div class="kpi-card">
+    <p>Disposed</p>
+    <h3 data-kpi="disposed">0</h3>
+    <span class="kpi-note">Safely closed</span>
+  </div>
+  <div class="kpi-card">
+    <p>Pending</p>
+    <h3 data-kpi="pending">0</h3>
+    <span class="kpi-note">Active chain</span>
+  </div>
+  <div class="kpi-card alert">
+    <p>Delays</p>
+    <h3 data-kpi="delays">0</h3>
+    <span class="kpi-note">Over 2 days</span>
+  </div>
+  <div class="kpi-card alert">
+    <p>Unsafe Flags</p>
+    <h3 data-kpi="unsafe">0</h3>
+    <span class="kpi-note">Rejected</span>
+  </div>
+</section>
+
+<section class="grid two">
+  <div class="panel">
+    <h3>Waste generated per hospital</h3>
+    <canvas id="hospitalChart" height="220"></canvas>
+  </div>
+  <div class="panel">
+    <h3>Waste types distribution</h3>
+    <canvas id="typeChart" height="220"></canvas>
+  </div>
+</section>
+
+<section class="panel table-panel">
+  <h3>All activity</h3>
+  <div class="table">
+    <div class="table-row table-head cols-6">
+      <div>ID</div>
+      <div>Hospital</div>
+      <div>Type</div>
+      <div>Qty</div>
+      <div>Status</div>
+      <div>Flags</div>
+    </div>
+    {% for record, flags in records %}
+      <div class="table-row cols-6">
+        <div data-label="ID">#{{ record['id'] }}</div>
+        <div data-label="Hospital">{{ record['hospital_name'] }}</div>
+        <div data-label="Type">{{ record['waste_type']|capitalize }}</div>
+        <div data-label="Qty">{{ '%.1f'|format(record['quantity']) }} kg</div>
+        <div data-label="Status">
+          <span class="status {{ record['status']|lower|replace(' ', '-') }}">{{ record['status'] }}</span>
+        </div>
+        <div data-label="Flags">
+          {% if flags %}
+            {% for flag in flags %}
+              <span class="flag">{{ flag }}</span>
+            {% endfor %}
+          {% else %}
+            <span class="muted">-</span>
+          {% endif %}
+        </div>
+      </div>
+    {% else %}
+      <div class="table-row empty cols-6">No data available.</div>
+    {% endfor %}
+  </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="{{ url_for('static', filename='js/admin_charts.js') }}"></script>
+{% endblock %}

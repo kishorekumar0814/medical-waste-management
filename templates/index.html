@@ -1,0 +1,43 @@
+﻿{% extends 'base.html' %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h2>Track biomedical waste from ward to final disposal.</h2>
+    <p>Hospitals submit waste details, collectors coordinate pickup, disposal units log final treatment, and admins monitor compliance.</p>
+    <div class="cta-row">
+      <a class="btn primary" href="{{ url_for('register') }}">Create account</a>
+      <a class="btn ghost" href="{{ url_for('login') }}">Log in</a>
+    </div>
+  </div>
+  <div class="hero-card">
+    <h3>Status Flow</h3>
+    <ol>
+      <li>Requested</li>
+      <li>Picked</li>
+      <li>In Transit</li>
+      <li>Disposed</li>
+    </ol>
+    <p class="muted">Keep every step transparent for safety and audit readiness.</p>
+  </div>
+</section>
+
+<section class="grid">
+  <div class="panel">
+    <h3>Hospital Dashboard</h3>
+    <p>Register, log waste by type, and request pickups.</p>
+  </div>
+  <div class="panel">
+    <h3>Collector Dashboard</h3>
+    <p>View pickup requests, accept or reject, and update transport status.</p>
+  </div>
+  <div class="panel">
+    <h3>Disposal Unit Dashboard</h3>
+    <p>Confirm receipt and record incineration, recycling, or safe disposal.</p>
+  </div>
+  <div class="panel accent">
+    <h3>Admin Dashboard</h3>
+    <p>See all data, charts, delays, and unsafe disposal flags.</p>
+  </div>
+</section>
+{% endblock %}
+

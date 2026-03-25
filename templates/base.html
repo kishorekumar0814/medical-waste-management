@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0f766e" />
+  <title>{{ title or 'Medical Waste Management' }}</title>
+  <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+  <script defer src="{{ url_for('static', filename='js/app.js') }}"></script>
+  <script defer src="{{ url_for('static', filename='js/pwa.js') }}"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <span class="brand-mark">MW</span>
+      <div>
+        <h1>Medical Waste Management</h1>
+        <p>Safe tracking across hospitals, collectors, and disposal units.</p>
+      </div>
+    </div>
+    <nav>
+      <button id="install-btn" class="btn ghost" type="button" style="display:none;">Install App</button>
+      <a href="{{ url_for('index') }}">Home</a>
+      {% if session.get('user_id') %}
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+      {% else %}
+        <a href="{{ url_for('login') }}">Login</a>
+        <a href="{{ url_for('register') }}">Register</a>
+      {% endif %}
+    </nav>
+  </header>
+
+  <div class="layout">
+    {% if current_user %}
+    <aside class="sidebar">
+      <div class="sidebar-card">
+        <p class="sidebar-role">{{ current_user['role']|capitalize }} Panel</p>
+        <h2>{{ current_user['name'] }}</h2>
+        {% if current_user['hospital_name'] %}
+          <p class="muted">{{ current_user['hospital_name'] }}</p>
+        {% endif %}
+      </div>
+      <div class="sidebar-links">
+        {% if current_user['role'] == 'hospital' %}
+          <a href="{{ url_for('hospital_dashboard') }}">
+            <span class="icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 11h18M12 3v18"/><path d="M6 21V7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v14"/></svg>
+            </span>
+            Hospital Dashboard
+          </a>
+        {% elif current_user['role'] == 'collector' %}
+          <a href="{{ url_for('collector_dashboard') }}">
+            <span class="icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h13l3 4v6H3z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
+            </span>
+            Collector Dashboard
+          </a>
+        {% elif current_user['role'] == 'disposal' %}
+          <a href="{{ url_for('disposal_dashboard') }}">
+            <span class="icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20h16"/><path d="M6 20V8l6-4 6 4v12"/><path d="M9 14h6"/></svg>
+            </span>
+            Disposal Dashboard
+          </a>
+        {% elif current_user['role'] == 'admin' %}
+          <a href="{{ url_for('admin_dashboard') }}">
+            <span class="icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4h16v6H4z"/><path d="M4 14h7v6H4z"/><path d="M13 14h7v6h-7z"/></svg>
+            </span>
+            Admin Dashboard
+          </a>
+        {% endif %}
+        <a href="{{ url_for('logout') }}">
+          <span class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/><path d="M21 4v16"/></svg>
+          </span>
+          Logout
+        </a>
+      </div>
+    </aside>
+    {% endif %}
+
+    <main class="container {% if current_user %}with-sidebar{% endif %}">
+      {% with messages = get_flashed_messages() %}
+        {% if messages %}
+          <div class="flash-stack">
+            {% for message in messages %}
+              <div class="flash">{{ message }}</div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <p>Built for safe, accountable biomedical waste tracking.</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,40 @@
+﻿{% extends 'base.html' %}
+{% block content %}
+<section class="auth-card">
+  <h2>Create account</h2>
+  <form method="post" class="form">
+    <label>Full name
+      <input type="text" name="name" required />
+    </label>
+    <label>Email
+      <input type="email" name="email" required />
+    </label>
+    <label>Password
+      <input type="password" name="password" required />
+    </label>
+    <label>Role
+      <select name="role" id="role-select" required>
+        <option value="hospital">Hospital</option>
+        <option value="collector">Waste Collector</option>
+        <option value="disposal">Disposal Unit</option>
+        <option value="admin">Admin</option>
+      </select>
+    </label>
+    <label id="hospital-name-field">Hospital name
+      <input type="text" name="hospital_name" placeholder="City General Hospital" />
+    </label>
+    <button class="btn primary" type="submit">Register</button>
+  </form>
+  <p class="muted">Already registered? <a href="{{ url_for('login') }}">Log in</a>.</p>
+</section>
+<script>
+  const roleSelect = document.getElementById('role-select');
+  const hospitalField = document.getElementById('hospital-name-field');
+  const toggleHospital = () => {
+    hospitalField.style.display = roleSelect.value === 'hospital' ? 'block' : 'none';
+  };
+  roleSelect.addEventListener('change', toggleHospital);
+  toggleHospital();
+</script>
+{% endblock %}
+

@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="dashboard-header">
+  <div>
+    <h2>Waste Collector Dashboard</h2>
+    <p class="muted">Review pickup requests and update transport status.</p>
+  </div>
+</section>
+
+<section class="panel">
+  <h3>Pickup queue</h3>
+  <div class="table">
+    <div class="table-row table-head cols-7">
+      <div>ID</div>
+      <div>Hospital</div>
+      <div>Waste</div>
+      <div>Quantity</div>
+      <div>Requested</div>
+      <div>Status</div>
+      <div>Actions</div>
+    </div>
+    {% for record in records %}
+      <div class="table-row cols-7">
+        <div data-label="ID">#{{ record['id'] }}</div>
+        <div data-label="Hospital">{{ record['hospital_name'] }}</div>
+        <div data-label="Waste">{{ record['waste_type']|capitalize }}</div>
+        <div data-label="Quantity">{{ '%.1f'|format(record['quantity']) }} kg</div>
+        <div data-label="Requested">{{ record['request_time'][:19].replace('T', ' ') }}</div>
+        <div data-label="Status">
+          <span class="status {{ record['status']|lower|replace(' ', '-') }}">{{ record['status'] }}</span>
+        </div>
+        <div data-label="Actions" class="action-stack">
+          {% if record['status'] == 'Requested' %}
+            <form method="post" action="{{ url_for('collector_accept', waste_id=record['id']) }}">
+              <button class="btn primary" type="submit">Accept</button>
+            </form>
+            <form method="post" action="{{ url_for('collector_reject', waste_id=record['id']) }}">
+              <button class="btn ghost" type="submit">Reject</button>
+            </form>
+          {% elif record['status'] == 'Picked' %}
+            <form method="post" action="{{ url_for('collector_in_transit', waste_id=record['id']) }}">
+              <button class="btn primary" type="submit">Mark In Transit</button>
+            </form>
+          {% else %}
+            <span class="muted">Awaiting disposal unit</span>
+          {% endif %}
+        </div>
+      </div>
+    {% else %}
+      <div class="table-row empty cols-7">No active pickups right now.</div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
