@@ -94,6 +94,16 @@ nav a:hover {
   color: var(--primary);
 }
 
+.icon-btn {
+  padding: 8px 10px;
+  border-radius: 12px;
+}
+
+.icon-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
 .layout {
   display: flex;
   gap: 24px;
@@ -164,6 +174,10 @@ nav a:hover {
 .sidebar .icon svg {
   width: 18px;
   height: 18px;
+}
+
+.sidebar-overlay {
+  display: none;
 }
 
 .container {
@@ -482,18 +496,41 @@ input:focus, select:focus {
   }
 
   .sidebar {
-    width: 100%;
-    position: static;
-    flex-direction: row;
-    flex-wrap: wrap;
+    width: min(80vw, 320px);
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    padding: 90px 16px 24px;
+    background: rgba(255, 255, 255, 0.98);
+    transform: translateX(-105%);
+    transition: transform 0.25s ease;
+    z-index: 30;
+    box-shadow: var(--shadow);
   }
 
   .sidebar-card {
-    flex: 1 1 240px;
+    width: 100%;
   }
 
   .sidebar-links {
-    flex: 2 1 320px;
+    width: 100%;
+  }
+
+  .sidebar-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.35);
+    display: none;
+    z-index: 20;
+  }
+
+  body.sidebar-open .sidebar {
+    transform: translateX(0);
+  }
+
+  body.sidebar-open .sidebar-overlay {
+    display: block;
   }
 }
 
@@ -513,17 +550,6 @@ input:focus, select:focus {
 
   .sidebar {
     gap: 12px;
-  }
-
-  .sidebar-links {
-    display: flex;
-    gap: 10px;
-    overflow-x: auto;
-    padding-bottom: 4px;
-  }
-
-  .sidebar-links a {
-    white-space: nowrap;
   }
 
   .container {
